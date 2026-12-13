@@ -6,7 +6,7 @@ kernelsu-objs += feature/sucompat.o
 kernelsu-objs += feature/kernel_umount.o
 kernelsu-objs += feature/sulog.o
 kernelsu-objs += feature/adb_root.o
-kernelsu-objs += feature/selinux_hide.o
+kernelsu-objs += feature/selinux_hide/selinux_hide.o
 kernelsu-objs += feature/shell_su_adb_only.o
 kernelsu-objs += feature/module_blacklist.o
 kernelsu-objs += hook/setuid_hook.o
@@ -59,18 +59,18 @@ REPO_NAME := BakaSU
 KDIR := $(KDIR)
 
 # Vendored into the tundra kernel tree (no git checkout here): the values
-# below are what ReSukiSU's git lookups give for the imported commit.
+# below are what BakaSU's git lookups give for the imported commit.
 KSU_SRC := $(realpath $(dir $(abspath $(lastword $(MAKEFILE_LIST)))))
 
 ifdef KBUILD_EXTMOD
 include $(KSU_SRC)/tools/ddk_compatible.mk
 endif
 
-KSU_LOCAL_VERSION := 4557
+KSU_LOCAL_VERSION := 4608
 KSU_VERSION := $(shell expr 30000 + $(KSU_LOCAL_VERSION) + 700)
 
 KSU_TAG_NAME    := v4.2.0-rc3
-KSU_COMMIT_SHA  := 516d3e87
+KSU_COMMIT_SHA  := ee6f4c6d
 KSU_BRANCH_NAME := main
 
 # call subst to process placeholders
